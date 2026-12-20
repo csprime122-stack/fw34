@@ -2,6 +2,12 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Расписание</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#185FA5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--tx:#1f1f1d;--tx2:#6b6a66;--bd:#e3e1da;--ac:#185FA5;--acbg:#E6F1FB;--dg:#A32D2D;--cl:#378ADD;--cp:#3B9E5E;--cb:#D98A1F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#201f1d;--tx:#efeee9;--tx2:#a3a29b;--bd:#35332f;--ac:#85B7EB;--acbg:#0C447C;--dg:#F09595}}
@@ -151,4 +157,5 @@ $("im").onclick=function(e){e.preventDefault();var t=prompt("Вставьте т
 var tx=null;document.addEventListener("touchstart",function(e){tx=e.target.closest("#m,.days,input")?null:e.touches[0].clientX});
 document.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70){day=(day+(dx<0?1:6))%7;draw()}});
 draw();setInterval(function(){if($("m").className!=="open")draw()},30000);
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}</script>
+</body></html>
